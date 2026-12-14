@@ -1,0 +1,318 @@
+function el(id) {
+  return document.getElementById(id);
+}
+function resize() {
+  var t = "scale(" + innerWidth / 1280 + "," + innerHeight / 720 + ")",
+    s = document.getElementsByTagName("main")[0].style;
+  s.transform = s.webkitTransform = t;
+}
+window.onresize = resize;
+resize();
+var menus = [
+    "Усі станції",
+    "Україна",
+    "Країни",
+    "Жанри",
+    "Настрій",
+    "Обране",
+    "Недавні",
+    "Пошук",
+  ],
+  moods = [
+    "Ранок",
+    "У дорозі",
+    "Концентрація",
+    "П’ятниця",
+    "Відпочинок",
+    "Джаз",
+    "Ретро",
+    "Музика RU",
+  ],
+  ids = ["morning", "drive", "focus", "friday", "chill", "jazz", "retro", "ru"];
+var countries = {},
+  genres = [
+    "pop",
+    "rock",
+    "jazz",
+    "dance",
+    "classical",
+    "electronic",
+    "news",
+    "chill",
+    "hits",
+    "house",
+    "oldies",
+    "metal",
+  ];
+var names =
+  "UA Україна|PL Польща|DE Німеччина|FR Франція|GB Велика Британія|US США|CA Канада|IT Італія|ES Іспанія|NL Нідерланди|AT Австрія|CZ Чехія|JP Японія|BR Бразилія|TR Туреччина|AU Австралія|SE Швеція|CH Швейцарія|RO Румунія|SK Словаччина|LT Литва|GR Греція|IN Індія".split(
+    "|"
+  );
+names.forEach(function (n) {
+  countries[n.slice(0, 2)] = n.slice(3);
+});
+function read(k) {
+  try {
+    return JSON.parse(localStorage["wr." + k] || "[]");
+  } catch (e) {
+    return [];
+  }
+}
+function save(k, v) {
+  try {
+    localStorage["wr." + k] = JSON.stringify(v);
+  } catch (e) {
+    el("status").textContent = "Пам’ять недоступна";
+  }
+}
+var fav = read("fav"),
+  recent = read("recent"),
+  tab = 0,
+  left = false,
+  pos = 0,
+  filter = "",
+  rows = [],
+  current = null,
+  a = el("audio"),
+  mag = window.gSTB,
+  timer = 0,
+  query = "",
+  groups = false;
+function esc(s) {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+function render() {
+  groups = tab >= 2 && tab <= 4 && !filter;
+  rows = groups
+    ? [Object.keys(countries), genres, moods][tab - 2]
+    : stations.filter(function (s) {
+        switch (tab) {
+          case 1:
+            return s[1] == "UA";
+          case 2:
+            return s[1] == filter;
+          case 3:
+            return s[2].toLowerCase().indexOf(filter) >= 0;
+          case 4:
+            return s[4].indexOf(ids[moods.indexOf(filter)]) >= 0;
+          case 5:
+            return fav.indexOf(s[3]) >= 0;
+          case 6:
+            return recent.indexOf(s[3]) >= 0;
+          case 7:
+            return (
+              (s[0] + " " + s[2]).toLowerCase().indexOf(query.toLowerCase()) >=
+              0
+            );
+        }
+        return true;
+      });
+  if (tab == 6)
+    rows.sort(function (x, y) {
+      return recent.indexOf(x[3]) - recent.indexOf(y[3]);
+    });
+  pos = Math.max(0, Math.min(pos, rows.length - 1));
+  var start = Math.floor(pos / 9) * 9,
+    html = "";
+  menus.forEach(function (n, i) {
+    html +=
+      '<div onclick="choose(' +
+      i +
+      ')" class="' +
+      (i == tab ? (left ? "focus" : "active") : "") +
+      '">' +
+      n +
+      "</div>";
+  });
+  el("menu").innerHTML = html;
+  el("title").textContent =
+    countries[filter] || filter || menus[tab] + (tab == 7 ? " · " + query : "");
+  el("count").textContent = rows.length ? pos + 1 + " / " + rows.length : "";
+  html = "";
+  for (var i = start; i < Math.min(rows.length, start + 9); i++) {
+    var s = rows[i],
+      name = groups ? countries[s] || s : s[0],
+      sub = groups
+        ? "Відкрити"
+        : s[1] + " · " + s[5] + (fav.indexOf(s[3]) >= 0 ? " ★" : "");
+    html +=
+      '<article onclick="selectRow(' +
+      i +
+      ')" class="' +
+      (!left && i == pos ? "focus" : "") +
+      '"><i style="background:' +
+      ["#116a60", "#69459b", "#994446", "#34588b", "#976022"][i % 5] +
+      '">' +
+      esc(name.slice(0, 2).toUpperCase()) +
+      "</i><strong>" +
+      esc(name) +
+      "</strong><span>" +
+      esc(sub) +
+      "</span></article>";
+  }
+  el("grid").innerHTML = html || "Список порожній";
+}
+function choose(i) {
+  tab = i;
+  left = false;
+  filter = "";
+  pos = 0;
+  if (i == 7) query = prompt("Назва або жанр", query) || "";
+  render();
+}
+function statusText(t) {
+  el("status").textContent = t;
+}
+function stop() {
+  current = null;
+  if (mag) mag.Stop();
+  else {
+    a.pause();
+    a.removeAttribute("src");
+    a.load();
+  }
+  statusText("Зупинено");
+}
+a.onplaying = function () {
+  if (current) statusText("● У ефірі");
+};
+a.onerror = function () {
+  if (current) statusText("Потік недоступний");
+};
+function selectRow(i) {
+  left = false;
+  pos = i;
+  var s = rows[i];
+  if (!s) return render();
+  if (groups) {
+    filter = s;
+    pos = 0;
+    return render();
+  }
+  if (current) stop();
+  current = s;
+  el("song").textContent = s[0];
+  statusText("Підключення…");
+  try {
+    if (mag) {
+      mag.Play("ffmpeg " + s[3]);
+      statusText("Потік передано MAG");
+    } else {
+      a.src = s[3];
+      var p = a.play();
+      if (p && p.catch)
+        p.catch(function () {
+          if (current === s) statusText("Помилка відтворення");
+        });
+    }
+    recent = [s[3]]
+      .concat(
+        recent.filter(function (u) {
+          return u != s[3];
+        })
+      )
+      .slice(0, 40);
+    save("recent", recent);
+  } catch (e) {
+    statusText("Помилка плеєра");
+  }
+  render();
+}
+function tick() {
+  var d = new Date();
+  if (timer && +d >= timer) {
+    timer = 0;
+    stop();
+  }
+  el("clock").textContent =
+    (timer ? "Сон · " + Math.ceil((timer - d) / 60000) + " хв　" : "") +
+    d.toTimeString().slice(0, 5);
+}
+setInterval(tick, 1000);
+tick();
+function back() {
+  if (!left) {
+    if (filter) filter = "";
+    else left = true;
+    pos = 0;
+  } else {
+    stop();
+    var m = location.search.match(/[?&]referrer=([^&]+)/),
+      u = m ? decodeURIComponent(m[1]) : document.referrer;
+    if (/^https?:\/\//i.test(u)) location.href = u;
+    else history.back();
+  }
+}
+document.onkeydown = function (e) {
+  var k = e.keyCode;
+  switch (k) {
+    case 38:
+    case 40:
+      var d = k == 38 ? -1 : 1;
+      if (left) {
+        tab = (tab + d + menus.length) % menus.length;
+        pos = 0;
+        filter = "";
+      } else pos += 3 * d;
+      break;
+    case 37:
+      if (left || pos % 3 == 0) {
+        left = true;
+        filter = "";
+        pos = 0;
+      } else pos--;
+      break;
+    case 39:
+      if (left) choose(tab);
+      else pos++;
+      break;
+    case 33:
+      pos -= 9;
+      break;
+    case 34:
+      pos += 9;
+      break;
+    case 13:
+      if (left) choose(tab);
+      else selectRow(pos);
+      break;
+    case 8:
+    case 27:
+    case 461:
+    case 10009:
+      back();
+      break;
+    case 112:
+    case 403:
+    case 413:
+      stop();
+      break;
+    case 113:
+    case 404:
+      if (!left && !groups && rows[pos]) {
+        var u = rows[pos][3],
+          j = fav.indexOf(u);
+        if (j < 0) fav.push(u);
+        else fav.splice(j, 1);
+        save("fav", fav);
+      }
+      break;
+    case 114:
+    case 405:
+      choose(7);
+      break;
+    case 115:
+    case 406:
+      timer = timer ? 0 : Date.now() + 1800000;
+      tick();
+      break;
+    default:
+      return;
+  }
+  e.preventDefault();
+  render();
+};
+render();

@@ -1,0 +1,22 @@
+{
+  "name": "world-radio",
+  "version": "0.1.0",
+  "description": "World Radio",
+  "author": {
+    "name": "gortshak-boop"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gortshak-boop/stalker_apps_world_radio.git"
+  },
+  "options": [],
+  "config": {
+    "type": "app",
+    "category": "apps",
+    "name": "World Radio",
+    "legacy": true,
+    "description": "Радіостанції світу",
+    "backgroundColor": "#101513",
+    "icons": "icons"
+  }
+}

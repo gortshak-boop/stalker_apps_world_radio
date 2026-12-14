@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <meta charset="utf-8" /><title>World Radio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #090b10;
+      color: #f4f6fa;
+      font: 20px Arial;
+      margin: 0;
+      overflow: hidden;
+    }
+    main {
+      width: 1280px;
+      height: 720px;
+      padding: 34px 48px;
+      background: radial-gradient(
+        ellipse at top left,
+        #10352e,
+        transparent 53%
+      );
+      transform-origin: 0 0;
+      -webkit-transform-origin: 0 0;
+    }
+    header {
+      font-size: 32px;
+      font-weight: bold;
+      margin-bottom: 30px;
+    }
+    em,
+    b {
+      color: #39deb0;
+      font-style: normal;
+    }
+    small,
+    aside {
+      float: right;
+      font-size: 18px;
+      color: #b1bcc6;
+      line-height: 38px;
+      font-weight: normal;
+    }
+    nav {
+      float: left;
+      width: 245px;
+    }
+    nav div {
+      padding: 12px 15px;
+      border-radius: 12px;
+      margin-bottom: 6px;
+      color: #becacb;
+    }
+    .active {
+      background: #15382f;
+      color: #43e7b2;
+    }
+    section {
+      margin-left: 275px;
+      height: 452px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 28px;
+    }
+    article {
+      display: inline-block;
+      vertical-align: top;
+      width: 31.7%;
+      margin: 0 1.6% 14px 0;
+      padding: 14px;
+      background: #191d25;
+      border: 3px solid transparent;
+      border-radius: 16px;
+      height: 116px;
+      cursor: pointer;
+    }
+    .focus {
+      border: 3px solid #45efbc;
+      background: #163931;
+      color: white;
+    }
+    nav .focus {
+      padding: 9px 12px;
+    }
+    strong,
+    span {
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    strong {
+      font-size: 22px;
+      margin: 8px 0;
+    }
+    span {
+      color: #a3b0bd;
+      font-size: 17px;
+    }
+    i {
+      float: left;
+      font: bold 21px/58px Arial;
+      text-align: center;
+      width: 58px;
+      border-radius: 13px;
+      margin: 9px 12px 0 0;
+    }
+    footer {
+      border-top: 1px solid #354249;
+      padding: 17px 0;
+      font-size: 24px;
+      height: 84px;
+    }
+    footer span {
+      color: #fff;
+      font-size: 23px;
+      max-width: 760px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      font-size: 22px;
+    }
+  </style>
+  <main>
+    <header><em>▂▅▇▃</em> World Radio <small id="clock"></small></header>
+    <nav id="menu"></nav>
+    <section>
+      <aside id="count"></aside>
+      <h2 id="title"></h2>
+      <div id="grid"></div>
+    </section>
+    <footer>
+      <aside id="status"></aside>
+      <span id="song">Виберіть станцію</span>
+    </footer>
+    <b>OK</b> Вибрати　 <b style="color: #ff7777">F1</b> Стоп　 <b>F2</b> Обране
+    ±　 <b style="color: #ffd260">F3</b> Пошук　
+    <b style="color: #72adff">F4</b> Сон　 <b>BACK</b> Назад
+  </main>
+  <audio id="audio"></audio>
+  <script src="stations.js"></script>
+  <script src="radio.js"></script>
+</html>
