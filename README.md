@@ -1,5 +1,6 @@
 # World Radio для Stalker Portal
 
+![Інтерфейс World Radio](preview.png)
 Тестова версія 0.1.0 для перевірки на MAG. Самостійний застосунок HTML/CSS/JS, без npm та iframe. За зразком Multiplex використано package.json і img/<висота>/icons/2010.png, за зразком VK Music — gSTB і повернення через referrer.
 
 ## Запуск
