@@ -1,6 +1,8 @@
 {
   "name": "world-radio",
-  "version": "0.1.0",
+  "alias": "world-radio",
+  "icons": "icons",
+  "version": "0.2.0",
   "description": "World Radio",
   "author": {
     "name": "gortshak-boop"

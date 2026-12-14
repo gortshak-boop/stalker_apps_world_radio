@@ -168,7 +168,7 @@ function statusText(t) {
 }
 function stop() {
   current = null;
-  if (mag) mag.Stop();
+  if (mag) { try { mag.Stop(); } catch (err) { statusText("Помилка зупинки MAG"); return; } }
   else {
     a.pause();
     a.removeAttribute("src");
@@ -241,9 +241,17 @@ function back() {
   } else {
     stop();
     var m = location.search.match(/[?&]referrer=([^&]+)/),
-      u = m ? decodeURIComponent(m[1]) : document.referrer;
-    if (/^https?:\/\//i.test(u)) location.href = u;
-    else history.back();
+      target = document.createElement("a");
+    try {
+      target.href = m ? decodeURIComponent(m[1]) : document.referrer;
+    } catch (err) {
+      history.back();
+      return;
+    }
+    if (target.protocol === location.protocol && target.host === location.host &&
+        target.pathname !== location.pathname && /^https?:$/.test(target.protocol)) {
+      location.replace(target.href);
+    } else history.back();
   }
 }
 document.onkeydown = function (e) {
