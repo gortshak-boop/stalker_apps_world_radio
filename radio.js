@@ -64,6 +64,7 @@ if (recent.length) {
     if (stations[r][3] === recent[0]) { pos = r; break; }
   }
 }
+tracks=read("tracks");
 translate();
 function esc(s) {
   return String(s)
@@ -166,9 +167,12 @@ function statusText(t) {
   el("meter").className=(t===22||t===25)?"moving":"";
   el("detail").innerHTML=current?flag(current[1])+esc([countries[current[1]],current[5],"№ "+(stations.indexOf(current)+1)].filter(Boolean).join(" · ")):"";
   lastStatus = t;
+  if(t===23||t===26||t===27){cancelTrack();el("song").textContent=current?current[0]:ui[35];}
+  if(t===22||t===25)paintPlayer();
   el("status").textContent = ui[t];
 }
 function stop() {
+  cancelTrack();
   current = null;
   el("cover").innerHTML = "♫";
   el("song").textContent = ui[35];
@@ -197,6 +201,7 @@ function selectRow(i) {
     return render();
   }
   if (current) stop();
+  idleAt=Date.now();
   current = s;
   el("cover").innerHTML = "♫" + artwork(s);
   el("song").textContent = s[0];
@@ -213,6 +218,7 @@ function selectRow(i) {
           if (current === s) statusText(26);
         });
     }
+    try { pollTrack(); } catch (ignored) {}
     recent = [s[3]]
       .concat(
         recent.filter(function (u) {
@@ -235,6 +241,7 @@ function tick() {
   el("clock").textContent =
     (timer ? ui[28] + Math.ceil((timer - d) / 60000) + ui[29] : "") +
     d.toTimeString().slice(0, 5);
+  playerTick();
 }
 setInterval(tick, 1000);
 tick();
@@ -261,6 +268,7 @@ function back() {
 }
 document.onkeydown = function (e) {
   var k = e.keyCode;
+  if(playerKey(k)){e.preventDefault();return;}
   if(inputKey(e,k)){e.preventDefault();return;}
   if (k === 48 || k === 96) { e.preventDefault(); changeLanguage(); return; }
   switch (k) {
@@ -319,11 +327,7 @@ document.onkeydown = function (e) {
     case 405:
       choose(7);
       break;
-    case 115:
-    case 406:
-      timer = timer ? 0 : Date.now() + 1800000;
-      tick();
-      break;
+
     default:
       return;
   }
