@@ -8567,16 +8567,6 @@ var stations=[
   "MP3"
  ],
  [
-  "\u0420\u0443\u0441\u0441\u043a\u043e\u0435 \u0420\u0430\u0434\u0438\u043e",
-  "RU",
-  "pop music",
-  "https://rusradio.hostingradio.ru/rusradio96.aacp",
-  [
-   "morning"
-  ],
-  "AAC"
- ],
- [
   "Radio Paradise \u2014 Rock Mix",
   "US",
   "rock",
@@ -8595,26 +8585,6 @@ var stations=[
    "drive"
   ],
   "AAC"
- ],
- [
-  "Record \u2014 Rock",
-  "RU",
-  "dance,\u043f\u0440\u0438\u043a\u043e\u043b",
-  "https://radiorecord.hostingradio.ru/rock96.aacp",
-  [
-   "drive"
-  ],
-  "AAC+"
- ],
- [
-  "Record \u2014 Big Hits",
-  "RU",
-  "dance,pop",
-  "https://radiorecord.hostingradio.ru/bighits96.aacp",
-  [
-   "drive"
-  ],
-  "AAC+"
  ],
  [
   "Slow Rock 90'",
@@ -8675,16 +8645,6 @@ var stations=[
    "focus"
   ],
   "MP3"
- ],
- [
-  "Record \u2014 Chill-Out",
-  "RU",
-  "dance,chill,\u0441\u043e\u043d",
-  "https://radiorecord.hostingradio.ru/chil96.aacp",
-  [
-   "focus"
-  ],
-  "AAC+"
  ],
  [
   "\u96e8\u58f0\u8f7b\u97f3\u4e50",
@@ -8780,46 +8740,6 @@ var stations=[
   "MP3"
  ],
  [
-  "Record \u2014 Record",
-  "RU",
-  "dance,house,pop",
-  "https://radiorecord.hostingradio.ru/rr_main96.aacp",
-  [
-   "friday"
-  ],
-  "AAC+"
- ],
- [
-  "Record \u2014 Party 24/7",
-  "RU",
-  "dance,house",
-  "https://radiorecord.hostingradio.ru/party96.aacp",
-  [
-   "friday"
-  ],
-  "AAC+"
- ],
- [
-  "Record \u2014 Summer Dance",
-  "RU",
-  "dance,house,pop,\u043b\u0435\u0442\u043e",
-  "https://radiorecord.hostingradio.ru/summerparty96.aacp",
-  [
-   "friday"
-  ],
-  "AAC+"
- ],
- [
-  "Record \u2014 Megamix",
-  "RU",
-  "dance,house,pop,\u0441\u043f\u043e\u0440\u0442",
-  "https://radiorecord.hostingradio.ru/mix96.aacp",
-  [
-   "friday"
-  ],
-  "AAC+"
- ],
- [
   "FIP Electro",
   "FR",
   "eclectic,electro",
@@ -8840,26 +8760,6 @@ var stations=[
   "MP3"
  ],
  [
-  "DFM \u0414\u0438\u0441\u043a\u0430\u0447 90-\u0445",
-  "RU",
-  "90-\u0435,eurodance,nostalgia",
-  "https://dfm-disc90.hostingradio.ru/disc9096.aacp",
-  [
-   "friday"
-  ],
-  "AAC+"
- ],
- [
-  "DFM RUSSIAN DANCE",
-  "RU",
-  "dance",
-  "https://dfm-dfmrusdance.hostingradio.ru/dfmrusdance96.aacp?0.9987259013359274",
-  [
-   "friday"
-  ],
-  "AAC+"
- ],
- [
   "Dance Wave Retro!",
   "",
   "90s dance",
@@ -8868,36 +8768,6 @@ var stations=[
    "friday"
   ],
   "MP3"
- ],
- [
-  "Mixadance FM",
-  "RU",
-  "dance,electro,electronic,house,music",
-  "https://stream.mixadance.fm/mixadance",
-  [
-   "friday"
-  ],
-  "MP3"
- ],
- [
-  "Record \u2014 Chill House",
-  "RU",
-  "dance,chill,house,\u043b\u0435\u0442\u043e",
-  "https://radiorecord.hostingradio.ru/chillhouse96.aacp",
-  [
-   "chill"
-  ],
-  "AAC+"
- ],
- [
-  "Record \u2014 Deep",
-  "RU",
-  "dance,house",
-  "https://radiorecord.hostingradio.ru/deep96.aacp",
-  [
-   "chill"
-  ],
-  "AAC+"
  ],
  [
   "FIP Groove",
@@ -8971,16 +8841,6 @@ var stations=[
   "MP3"
  ],
  [
-  "Instrumental Jazz",
-  "RU",
-  "instrumental,jazz",
-  "https://jfm1.hostingradio.ru:14536/ijstream.mp3",
-  [
-   "jazz"
-  ],
-  "MP3"
- ],
- [
   "Jazzradio.fr Jazz & Classique",
   "FR",
   "classic,jazz",
@@ -9009,36 +8869,6 @@ var stations=[
    "jazz"
   ],
   "MP3"
- ],
- [
-  "Record \u2014 \u0421\u0443\u043f\u0435\u0440\u0434\u0438\u0441\u043a\u043e\u0442\u0435\u043a\u0430 90-\u0445",
-  "RU",
-  "dance,oldschool,pop,russian,\u044d\u043f\u043e\u0445\u0438",
-  "https://radiorecord.hostingradio.ru/sd9096.aacp",
-  [
-   "retro"
-  ],
-  "AAC+"
- ],
- [
-  "Record \u2014 Record 80-\u0445",
-  "RU",
-  "dance,oldschool,pop,\u044d\u043f\u043e\u0445\u0438",
-  "https://radiorecord.hostingradio.ru/198096.aacp",
-  [
-   "retro"
-  ],
-  "AAC+"
- ],
- [
-  "Record \u2014 \u0425\u0438\u0442\u044b \u0432\u0441\u0435\u0445 \u0432\u0440\u0435\u043c\u0435\u043d",
-  "RU",
-  "dance,house,oldschool,pop,\u044d\u043f\u043e\u0445\u0438",
-  "https://radiorecord.hostingradio.ru/alltimers96.aacp",
-  [
-   "retro"
-  ],
-  "AAC+"
  ],
  [
   "Oxygen The 80s Hits",
@@ -9087,136 +8917,6 @@ var stations=[
   "https://listen.181fm.com/181-awesome80s_128k.mp3",
   [
    "retro"
-  ],
-  "MP3"
- ],
- [
-  "Record \u2014 Russian Mix",
-  "RU",
-  "dance,pop,russian",
-  "https://radiorecord.hostingradio.ru/rus96.aacp",
-  [
-   "ru"
-  ],
-  "AAC+"
- ],
- [
-  "\u0413\u0423\u0421\u042c.\u0420\u0443\u0441",
-  "RU",
-  "pop music,post-punk,russia,russian hits,russian music,russian pop,russian rave,russian roc",
-  "https://stream1.radiogoose.ru/listen/rus/play",
-  [
-   "ru"
-  ],
-  "AAC"
- ],
- [
-  "\u0420\u0430\u0434\u0438\u043e \u0413\u0430\u0440\u043c\u043e\u043d\u0438\u044f",
-  "RU",
-  "2000s,80s,90s,hits,oldies,pop,retro,russian pop",
-  "https://online.garmoniyafm.com/listen/garm/256",
-  [
-   "ru"
-  ],
-  "MP3"
- ],
- [
-  "Radio Record - Russian Gold",
-  "RU",
-  "pop,russian",
-  "https://radiorecord.hostingradio.ru/russiangold96.aacp",
-  [
-   "ru"
-  ],
-  "AAC"
- ],
- [
-  "\u0420\u0430\u0434\u0438\u043e \u0421\u043e\u0432\u0435\u0442\u0441\u043a\u0430\u044f \u044d\u0441\u0442\u0440\u0430\u0434\u0430",
-  "RU",
-  "70s,80s,old time radio,retro,retro music,russian,\u0440\u0443\u0441\u0441\u043a\u0430\u044f \u043f\u043e\u043f\u0443\u043b\u044f\u0440\u043d\u0430\u044f \u043c\u0443\u0437\u044b\u043a\u0430",
-  "https://evcast.mediacp.eu:2075/stream",
-  [
-   "ru"
-  ],
-  "MP3"
- ],
- [
-  "\u0420\u0430\u0434\u0438\u043e \u041e\u0440\u0444\u0435\u0439 - \u041f\u043e\u043f\u0443\u043b\u044f\u0440\u043d\u0430\u044f \u043a\u043b\u0430\u0441\u0441\u0438\u043a\u0430 256kbps",
-  "RU",
-  "classical,cultural,russian",
-  "https://channels.fonotron.ru:8000/Chan_72_256.mp3",
-  [
-   "ru"
-  ],
-  "MP3"
- ],
- [
-  "DFM Russian Gold",
-  "RU",
-  "dfm,remix,russian gold",
-  "https://dfm-russiangold.hostingradio.ru/russiangold96.aacp",
-  [
-   "ru"
-  ],
-  "AAC+"
- ],
- [
-  "Radio 7 Moscow",
-  "RU",
-  "hits,russian hits",
-  "https://emgregion.hostingradio.ru:8064/moscow.radio7.mp3",
-  [
-   "ru"
-  ],
-  "MP3"
- ],
- [
-  "\u0420\u0430\u0434\u0438\u043e \u041e\u0440\u0444\u0435\u0439 - \u0420\u0443\u0441\u0441\u043a\u0430\u044f \u0445\u043e\u0440\u043e\u0432\u0430\u044f 256kbps",
-  "RU",
-  "choir,choral,classical,cultural,russian",
-  "https://channels.fonotron.ru:8000/Chan_64_256.mp3",
-  [
-   "ru"
-  ],
-  "MP3"
- ],
- [
-  "\u0413\u0423\u0421\u042c.\u0420\u043e\u043a",
-  "RU",
-  "alternative,alternative rock,metal,post-punk,punk rock,rock,russian rock",
-  "https://stream3.radiogoose.ru/listen/rock/play",
-  [
-   "ru"
-  ],
-  "AAC"
- ],
- [
-  "\u0421\u0435\u0432\u0430\u0441\u0442\u043e\u043f\u043e\u043b\u044c \u0424\u041c",
-  "RU",
-  "hits,russian hits",
-  "https://sfm.amgradio.ru/SFM",
-  [
-   "ru"
-  ],
-  "MP3"
- ],
- [
-  "Dorozhnoe Radio",
-  "RU",
-  "classic hits,russian hits",
-  "https://dorognoe.hostingradio.ru/dorognoe",
-  [
-   "ru"
-  ],
-  "MP3"
- ],
- [
-  "Russian Rock - \u0420\u0423\u0421\u0421\u041a\u0418\u0419 \u0420\u041e\u041a - AMG Radio",
-  "RU",
-  "classic rock,pop,rock,russian",
-  "https://dirxiph.amgradio.ru/RusRock",
-  [
-   "ru"
   ],
   "MP3"
  ]

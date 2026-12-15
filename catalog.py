@@ -1,7 +1,10 @@
 import json,pathlib,sys,urllib.request
 stations={}
 def add(s,mood=None):
+    if mood == "ru" or s["countrycode"].upper() in ("RU","RUS"):return
     u=s.get('url_resolved') or s['url']
+    from urllib.parse import urlsplit
+    if (urlsplit(u).hostname or '').rstrip('.').lower().endswith(('.ru','.su','.рф','.xn--p1ai')):return
     if not u.startswith(('https://','http://')) or s.get('hls') or '.m3u8' in u or any(c.isspace() for c in u):return
     row=stations.setdefault(u,[s['name'].strip(),s['countrycode'],s['tags'][:90],u,[],s['codec']])
     if mood: row[4].append(mood)

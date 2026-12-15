@@ -25,9 +25,9 @@ var modes = ["auto","uk","en","ru"], mode = "auto", language, ui, genreNames;
 try { mode = localStorage["wr.language"] || "auto"; } catch (e) {}
 if (modes.indexOf(mode)<0) mode = "auto";
 var labels = {
- uk: "Усі станції|Україна|Країни|Жанри|Настрій|Обране|Недавні|Пошук|Ранок|У дорозі|Концентрація|П’ятниця|Відпочинок|Джаз|Ретро|Музика RU|Пам’ять недоступна|Відкрити|Список порожній|Назва або жанр|Помилка зупинки MAG|Зупинено|● У ефірі|Потік недоступний|Підключення…|Потік передано MAG|Помилка відтворення|Помилка плеєра|Сон · | хв　|Вибрати|Стоп|Назад|Мова|Авто|Виберіть станцію|Сон|Поп|Рок|Джаз|Танцювальна|Класика|Електронна|Новини|Релакс|Хіти|Хаус|Ретро|Метал",
- en: "All stations|Ukraine|Countries|Genres|Mood|Favorites|Recent|Search|Morning|Driving|Focus|Friday|Relax|Jazz|Retro|RU music|Storage unavailable|Open|Nothing here yet|Station or genre|MAG stop error|Stopped|● On air|Stream unavailable|Connecting…|Sent to MAG|Playback failed|Player error|Sleep · | min　|Select|Stop|Back|Language|Auto|Choose a station|Sleep|Pop|Rock|Jazz|Dance|Classical|Electronic|News|Chill|Hits|House|Oldies|Metal",
- ru: "Все станции|Украина|Страны|Жанры|Настроение|Избранное|Недавние|Поиск|Утро|В дороге|Концентрация|Пятница|Отдых|Джаз|Ретро|Музыка RU|Память недоступна|Открыть|Список пуст|Название или жанр|Ошибка остановки MAG|Остановлено|● В эфире|Поток недоступен|Подключение…|Поток передан MAG|Ошибка воспроизведения|Ошибка плеера|Сон · | мин　|Выбрать|Стоп|Назад|Язык|Авто|Выберите станцию|Сон|Поп|Рок|Джаз|Танцевальная|Классика|Электронная|Новости|Релакс|Хиты|Хаус|Ретро|Метал"
+ uk: "Усі станції|Україна|Країни|Жанри|Настрій|Обране|Недавні|Пошук|Ранок|У дорозі|Концентрація|П’ятниця|Відпочинок|Джаз|Ретро||Пам’ять недоступна|Відкрити|Список порожній|Назва або жанр|Помилка зупинки MAG|Зупинено|● У ефірі|Потік недоступний|Підключення…|Потік передано MAG|Помилка відтворення|Помилка плеєра|Сон · | хв　|Вибрати|Стоп|Назад|Мова|Авто|Виберіть станцію|Сон|Поп|Рок|Джаз|Танцювальна|Класика|Електронна|Новини|Релакс|Хіти|Хаус|Ретро|Метал",
+ en: "All stations|Ukraine|Countries|Genres|Mood|Favorites|Recent|Search|Morning|Driving|Focus|Friday|Relax|Jazz|Retro||Storage unavailable|Open|Nothing here yet|Station or genre|MAG stop error|Stopped|● On air|Stream unavailable|Connecting…|Sent to MAG|Playback failed|Player error|Sleep · | min　|Select|Stop|Back|Language|Auto|Choose a station|Sleep|Pop|Rock|Jazz|Dance|Classical|Electronic|News|Chill|Hits|House|Oldies|Metal",
+ ru: "Все станции|Украина|Страны|Жанры|Настроение|Избранное|Недавние|Поиск|Утро|В дороге|Концентрация|Пятница|Отдых|Джаз|Ретро||Память недоступна|Открыть|Список пуст|Название или жанр|Ошибка остановки MAG|Остановлено|● В эфире|Поток недоступен|Подключение…|Поток передан MAG|Ошибка воспроизведения|Ошибка плеера|Сон · | мин　|Выбрать|Стоп|Назад|Язык|Авто|Выберите станцию|Сон|Поп|Рок|Джаз|Танцевальная|Классика|Электронная|Новости|Релакс|Хиты|Хаус|Ретро|Метал"
 };
 var countryLabels = {
  en:"Ukraine|Poland|Germany|France|United Kingdom|United States|Canada|Italy|Spain|Netherlands|Austria|Czechia|Japan|Brazil|Türkiye|Australia|Sweden|Switzerland|Romania|Slovakia|Lithuania|Greece|India",
@@ -40,7 +40,7 @@ function translate() {
   document.documentElement.lang = language;
   ui = labels[language].split("|");
   menus = ui.slice(0,8);
-  moods = ui.slice(8,16);
+  moods = ui.slice(8,15);
   genreNames = ui.slice(37);
   if (moodIndex >= 0) filter = moods[moodIndex];
   var translated = (countryLabels[language] || "").split("|");

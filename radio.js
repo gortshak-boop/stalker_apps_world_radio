@@ -8,7 +8,7 @@ function resize() {
 }
 window.onresize = resize;
 resize();
-var menus, moods = [], ids = ["morning", "drive", "focus", "friday", "chill", "jazz", "retro", "ru"];
+var menus, moods = [], ids = ["morning", "drive", "focus", "friday", "chill", "jazz", "retro"];
 var countries = {},
   genres = [
     "pop",
@@ -71,6 +71,7 @@ function esc(s) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;");
 }
+var pageSize = 12;
 function render() {
   groups = tab >= 2 && tab <= 4 && !filter;
   rows = groups
@@ -102,7 +103,7 @@ function render() {
       return recent.indexOf(x[3]) - recent.indexOf(y[3]);
     });
   pos = Math.max(0, Math.min(pos, rows.length - 1));
-  var start = Math.floor(pos / 9) * 9,
+  var start = Math.floor(pos / pageSize) * pageSize,
     html = "";
   menus.forEach(function (n, i) {
     html +=
@@ -119,7 +120,7 @@ function render() {
     displayName(filter) || menus[tab] + (tab == 7 ? " · " + query : "");
   el("count").textContent = rows.length ? pos + 1 + " / " + rows.length : "";
   html = "";
-  for (var i = start; i < Math.min(rows.length, start + 9); i++) {
+  for (var i = start; i < Math.min(rows.length, start + pageSize); i++) {
     var s = rows[i],
       name = groups ? displayName(s) : s[0],
       sub = groups
@@ -270,10 +271,10 @@ document.onkeydown = function (e) {
       else pos++;
       break;
     case 33:
-      pos -= 9;
+      pos -= pageSize;
       break;
     case 34:
-      pos += 9;
+      pos += pageSize;
       break;
     case 13:
       if (left) choose(tab);
