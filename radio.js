@@ -25,7 +25,7 @@ var countries = {},
     "metal",
   ];
 var names =
-  "UA Україна|PL Польща|DE Німеччина|FR Франція|GB Велика Британія|US США|CA Канада|IT Італія|ES Іспанія|NL Нідерланди|AT Австрія|CZ Чехія|JP Японія|BR Бразилія|TR Туреччина|AU Австралія|SE Швеція|CH Швейцарія|RO Румунія|SK Словаччина|LT Литва|GR Греція|IN Індія".split(
+  "UA Україна|PL Польща|DE Німеччина|FR Франція|GB Велика Британія|US США|CA Канада|IT Італія|ES Іспанія|NL Нідерланди|AT Австрія|CZ Чехія|JP Японія|BR Бразилія|TR Туреччина|AU Австралія|SE Швеція|CH Швейцарія|RO Румунія|SK Словаччина|LT Литва|GR Греція|IN Індія|CL Чилі|CN Китай|MY Малайзія|BE Бельгія|FI Фінляндія|AE ОАЕ|DZ Алжир|IR Іран|ET Ефіопія|HU Угорщина".split(
     "|"
   );
 names.forEach(function (n) {
@@ -126,6 +126,8 @@ function render() {
       sub = groups
         ? ui[17]
         : s[1] + " · " + s[5] + (fav.indexOf(s[3]) >= 0 ? " ★" : "");
+    if(groups){html+=category(s,i,name);continue;}
+    sub = (stations.indexOf(s)+1)+" · "+(s[5]||s[1]);
     html +=
       '<article onclick="selectRow(' +
       i +
@@ -138,20 +140,31 @@ function render() {
       "</i><strong>" +
       esc(name) +
       "</strong><span>" +
-      (current === s ? "▂▅▇  " : "") + esc(sub) +
+      (current === s ? "▂▅▇  " : "") + flag(s[1]) + esc(sub) + (fav.indexOf(s[3])>=0?'<b class="heart">♥</b>':"") +
       "</span></article>";
   }
   el("grid").innerHTML = html || ui[18];
 }
 function choose(i) {
+  if(i===8){
+    var pool=stations.length, pick=Math.floor(Math.random()*pool);
+    if(stations[pick]===current)pick=(pick+1)%pool;
+    choose(0);selectRow(pick);return;
+  }
+  if(i===7){
+    typing=true;layout=language;draft=query;cursor=0;
+    el("overlay").style.display="block";keyboard();return;
+  }
   tab = i;
   left = false;
   filter = "";
   pos = 0;
-  if (i == 7) query = prompt(ui[19], query) || "";
+
   render();
 }
 function statusText(t) {
+  el("meter").className=(t===22||t===25)?"moving":"";
+  el("detail").innerHTML=current?flag(current[1])+esc([countries[current[1]],current[5],"№ "+(stations.indexOf(current)+1)].filter(Boolean).join(" · ")):"";
   lastStatus = t;
   el("status").textContent = ui[t];
 }
@@ -248,6 +261,7 @@ function back() {
 }
 document.onkeydown = function (e) {
   var k = e.keyCode;
+  if(inputKey(e,k)){e.preventDefault();return;}
   if (k === 48 || k === 96) { e.preventDefault(); changeLanguage(); return; }
   switch (k) {
     case 38:
@@ -267,7 +281,7 @@ document.onkeydown = function (e) {
       } else pos--;
       break;
     case 39:
-      if (left) choose(tab);
+      if (left) {choose(tab);return e.preventDefault();}
       else pos++;
       break;
     case 33:

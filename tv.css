@@ -1,0 +1,28 @@
+main{position:relative}
+nav div{padding:10px 15px;margin-bottom:5px;line-height:24px}
+nav .focus{padding:7px 12px}
+nav div:last-child{background-image:url(img/art/shuffle.svg);background-repeat:no-repeat;background-position:94% center}
+.flag{width:23px;height:15px;border-radius:3px;vertical-align:-1px;margin-right:8px}
+.heart{color:#ff7891;float:right;font-size:21px;line-height:18px}
+article.group{padding:14px 16px;background-image:linear-gradient(120deg,rgba(8,13,26,.68),transparent 90%);border-color:transparent}
+.group.focus{border-color:#60ffca;box-shadow:inset 0 0 0 2px #172128}
+.group .flag,.art{float:right;width:60px;height:40px;margin:8px 0 0 6px;border-radius:6px}
+.art{height:54px;margin-top:2px}
+.group strong{font-size:21px;line-height:27px;height:27px;display:block;white-space:nowrap}
+.group span{color:#e5ecf5;margin-top:6px}
+#song{line-height:34px;max-width:705px}
+#detail{line-height:23px;color:#b8d5d3}
+#detail:empty{display:none}
+#meter{float:right;line-height:60px;width:78px;text-align:center;margin-left:20px}
+#meter u{display:inline-block;width:5px;height:34px;background:#43dfaf;border-radius:4px;margin:2px;vertical-align:middle;transform:scaleY(.12);-webkit-transform:scaleY(.12)}
+@keyframes pulse{from{transform:scaleY(.17)}to{transform:scaleY(1)}}
+@-webkit-keyframes pulse{from{-webkit-transform:scaleY(.17)}to{-webkit-transform:scaleY(1)}}
+#meter.moving u{animation:pulse .39s ease-in-out infinite alternate;-webkit-animation:pulse .39s ease-in-out infinite alternate}
+#overlay{display:none;position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(3,8,14,.88)}
+#panel{width:840px;background:#142029;border:1px solid #356059;text-align:center;margin:65px auto;padding:26px;border-radius:24px}
+#draft{background:#0a1119;color:#9bead3;line-height:54px;font-size:26px;margin:14px 14px 20px;border-radius:12px;overflow:hidden;white-space:nowrap}
+button{font:bold 22px Arial;width:68px;height:54px;background:#243845;border:0;border-radius:10px;color:white;margin:4px;cursor:pointer}
+button.action{width:144px;font-size:18px;background:#20544c;margin-top:16px}
+button.chosen,button:hover{color:#072d24;background:#50ecc0}
+#number{position:absolute;top:28px;left:450px;background:#48eabb;color:#08261e;padding:8px 18px;border-radius:14px}
+#number:empty{display:none}

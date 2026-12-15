@@ -144,7 +144,7 @@
     #keys b:nth-child(2){color:#ff7373}
     #keys b:nth-child(4){color:#ffd360}
     #keys b:nth-child(5){color:#72aeff}
-  </style>
+  </style><link rel="stylesheet" href="tv.css">
   <main>
     <header><em>▂▅▇▃</em> World Radio <small id="clock"></small><span id="language" onclick="changeLanguage()"></span></header>
     <nav id="menu"></nav>
@@ -154,13 +154,13 @@
       <div id="grid"></div>
     </section>
     <footer><i id="cover">♫</i>
-      <aside id="status"></aside>
-      <span id="song">Виберіть станцію</span>
+      <div id="meter"><u style="animation-delay:-0.14s;-webkit-animation-delay:-0.14s"></u><u style="animation-delay:-0.48s;-webkit-animation-delay:-0.48s"></u><u style="animation-delay:-0.30s;-webkit-animation-delay:-0.30s"></u><u style="animation-delay:-0.60s;-webkit-animation-delay:-0.60s"></u><u style="animation-delay:-0.21s;-webkit-animation-delay:-0.21s"></u><u style="animation-delay:-0.50s;-webkit-animation-delay:-0.50s"></u><u style="animation-delay:-0.39s;-webkit-animation-delay:-0.39s"></u></div><aside id="status"></aside>
+      <span id="song">Виберіть станцію</span><span id="detail"></span>
     </footer>
-    <div id="keys"></div></main>
+    <div id="keys"></div><div id="number"></div><div id="overlay"><div id="panel"></div></div></main>
   <audio id="audio"></audio>
   <script src="stations.js"></script>
-  <script src="logos.js?v=032"></script>
+  <script src="logos.js?v=040"></script>
   <script src="locale.js"></script>
-  <script src="radio.js"></script>
+  <script src="controls.js"></script><script src="radio.js"></script>
 </html>

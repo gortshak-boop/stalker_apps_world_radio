@@ -30,8 +30,8 @@ var labels = {
  ru: "Все станции|Украина|Страны|Жанры|Настроение|Избранное|Недавние|Поиск|Утро|В дороге|Концентрация|Пятница|Отдых|Джаз|Ретро||Память недоступна|Открыть|Список пуст|Название или жанр|Ошибка остановки MAG|Остановлено|● В эфире|Поток недоступен|Подключение…|Поток передан MAG|Ошибка воспроизведения|Ошибка плеера|Сон · | мин　|Выбрать|Стоп|Назад|Язык|Авто|Выберите станцию|Сон|Поп|Рок|Джаз|Танцевальная|Классика|Электронная|Новости|Релакс|Хиты|Хаус|Ретро|Метал"
 };
 var countryLabels = {
- en:"Ukraine|Poland|Germany|France|United Kingdom|United States|Canada|Italy|Spain|Netherlands|Austria|Czechia|Japan|Brazil|Türkiye|Australia|Sweden|Switzerland|Romania|Slovakia|Lithuania|Greece|India",
- ru:"Украина|Польша|Германия|Франция|Великобритания|США|Канада|Италия|Испания|Нидерланды|Австрия|Чехия|Япония|Бразилия|Турция|Австралия|Швеция|Швейцария|Румыния|Словакия|Литва|Греция|Индия"
+ en:"Ukraine|Poland|Germany|France|United Kingdom|United States|Canada|Italy|Spain|Netherlands|Austria|Czechia|Japan|Brazil|Türkiye|Australia|Sweden|Switzerland|Romania|Slovakia|Lithuania|Greece|India|Chile|China|Malaysia|Belgium|Finland|UAE|Algeria|Iran|Ethiopia|Hungary",
+ ru:"Украина|Польша|Германия|Франция|Великобритания|США|Канада|Италия|Испания|Нидерланды|Австрия|Чехия|Япония|Бразилия|Турция|Австралия|Швеция|Швейцария|Румыния|Словакия|Литва|Греция|Индия|Чили|Китай|Малайзия|Бельгия|Финляндия|ОАЭ|Алжир|Иран|Эфиопия|Венгрия"
 };
 var lastStatus = 0;
 function translate() {
@@ -39,7 +39,7 @@ function translate() {
   language = mode === "auto" ? detectLanguage() : mode;
   document.documentElement.lang = language;
   ui = labels[language].split("|");
-  menus = ui.slice(0,8);
+  menus = ui.slice(0,8).concat(words[language][0]);
   moods = ui.slice(8,15);
   genreNames = ui.slice(37);
   if (moodIndex >= 0) filter = moods[moodIndex];
