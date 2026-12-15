@@ -8,27 +8,7 @@ function resize() {
 }
 window.onresize = resize;
 resize();
-var menus = [
-    "Усі станції",
-    "Україна",
-    "Країни",
-    "Жанри",
-    "Настрій",
-    "Обране",
-    "Недавні",
-    "Пошук",
-  ],
-  moods = [
-    "Ранок",
-    "У дорозі",
-    "Концентрація",
-    "П’ятниця",
-    "Відпочинок",
-    "Джаз",
-    "Ретро",
-    "Музика RU",
-  ],
-  ids = ["morning", "drive", "focus", "friday", "chill", "jazz", "retro", "ru"];
+var menus, moods = [], ids = ["morning", "drive", "focus", "friday", "chill", "jazz", "retro", "ru"];
 var countries = {},
   genres = [
     "pop",
@@ -62,7 +42,7 @@ function save(k, v) {
   try {
     localStorage["wr." + k] = JSON.stringify(v);
   } catch (e) {
-    el("status").textContent = "Пам’ять недоступна";
+    el("status").textContent = ui[16];
   }
 }
 var fav = read("fav"),
@@ -78,6 +58,13 @@ var fav = read("fav"),
   timer = 0,
   query = "",
   groups = false;
+// Restore the last selected stream without starting playback.
+if (recent.length) {
+  for (var r = 0; r < stations.length; r++) {
+    if (stations[r][3] === recent[0]) { pos = r; break; }
+  }
+}
+translate();
 function esc(s) {
   return String(s)
     .replace(/&/g, "&amp;")
@@ -104,7 +91,7 @@ function render() {
             return recent.indexOf(s[3]) >= 0;
           case 7:
             return (
-              (s[0] + " " + s[2]).toLowerCase().indexOf(query.toLowerCase()) >=
+              (s[0] + " " + s[2] + " " + genres.map(function(g,i){return s[2].toLowerCase().indexOf(g)>=0 ? genreNames[i] : "";}).join(" ")).toLowerCase().indexOf(query.toLowerCase()) >=
               0
             );
         }
@@ -129,58 +116,61 @@ function render() {
   });
   el("menu").innerHTML = html;
   el("title").textContent =
-    countries[filter] || filter || menus[tab] + (tab == 7 ? " · " + query : "");
+    displayName(filter) || menus[tab] + (tab == 7 ? " · " + query : "");
   el("count").textContent = rows.length ? pos + 1 + " / " + rows.length : "";
   html = "";
   for (var i = start; i < Math.min(rows.length, start + 9); i++) {
     var s = rows[i],
-      name = groups ? countries[s] || s : s[0],
+      name = groups ? displayName(s) : s[0],
       sub = groups
-        ? "Відкрити"
+        ? ui[17]
         : s[1] + " · " + s[5] + (fav.indexOf(s[3]) >= 0 ? " ★" : "");
     html +=
       '<article onclick="selectRow(' +
       i +
       ')" class="' +
-      (!left && i == pos ? "focus" : "") +
+      (!left && i == pos ? "focus" : "") + (s === current ? " playing" : "") +
       '"><i style="background:' +
       ["#116a60", "#69459b", "#994446", "#34588b", "#976022"][i % 5] +
       '">' +
-      esc(name.slice(0, 2).toUpperCase()) +
+      esc(name.slice(0, 2).toUpperCase()) + (groups ? "" : artwork(s)) +
       "</i><strong>" +
       esc(name) +
       "</strong><span>" +
-      esc(sub) +
+      (current === s ? "▂▅▇  " : "") + esc(sub) +
       "</span></article>";
   }
-  el("grid").innerHTML = html || "Список порожній";
+  el("grid").innerHTML = html || ui[18];
 }
 function choose(i) {
   tab = i;
   left = false;
   filter = "";
   pos = 0;
-  if (i == 7) query = prompt("Назва або жанр", query) || "";
+  if (i == 7) query = prompt(ui[19], query) || "";
   render();
 }
 function statusText(t) {
-  el("status").textContent = t;
+  lastStatus = t;
+  el("status").textContent = ui[t];
 }
 function stop() {
   current = null;
-  if (mag) { try { mag.Stop(); } catch (err) { statusText("Помилка зупинки MAG"); return; } }
+  el("cover").innerHTML = "♫";
+  el("song").textContent = ui[35];
+  if (mag) { try { mag.Stop(); } catch (err) { statusText(20); return; } }
   else {
     a.pause();
     a.removeAttribute("src");
     a.load();
   }
-  statusText("Зупинено");
+  statusText(21);
 }
 a.onplaying = function () {
-  if (current) statusText("● У ефірі");
+  if (current) statusText(22);
 };
 a.onerror = function () {
-  if (current) statusText("Потік недоступний");
+  if (current) statusText(23);
 };
 function selectRow(i) {
   left = false;
@@ -194,18 +184,19 @@ function selectRow(i) {
   }
   if (current) stop();
   current = s;
+  el("cover").innerHTML = "♫" + artwork(s);
   el("song").textContent = s[0];
-  statusText("Підключення…");
+  statusText(24);
   try {
     if (mag) {
       mag.Play("ffmpeg " + s[3]);
-      statusText("Потік передано MAG");
+      statusText(25);
     } else {
       a.src = s[3];
       var p = a.play();
       if (p && p.catch)
         p.catch(function () {
-          if (current === s) statusText("Помилка відтворення");
+          if (current === s) statusText(26);
         });
     }
     recent = [s[3]]
@@ -217,7 +208,7 @@ function selectRow(i) {
       .slice(0, 40);
     save("recent", recent);
   } catch (e) {
-    statusText("Помилка плеєра");
+    statusText(27);
   }
   render();
 }
@@ -225,10 +216,10 @@ function tick() {
   var d = new Date();
   if (timer && +d >= timer) {
     timer = 0;
-    stop();
+    stop(); render();
   }
   el("clock").textContent =
-    (timer ? "Сон · " + Math.ceil((timer - d) / 60000) + " хв　" : "") +
+    (timer ? ui[28] + Math.ceil((timer - d) / 60000) + ui[29] : "") +
     d.toTimeString().slice(0, 5);
 }
 setInterval(tick, 1000);
@@ -256,6 +247,7 @@ function back() {
 }
 document.onkeydown = function (e) {
   var k = e.keyCode;
+  if (k === 48 || k === 96) { e.preventDefault(); changeLanguage(); return; }
   switch (k) {
     case 38:
     case 40:
