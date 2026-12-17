@@ -46,3 +46,10 @@ footer{cursor:pointer}
 #sleep{background:rgba(3,9,14,.84)}
 #timerBox{margin:205px auto;background:#13232b;width:640px;padding:36px;text-align:center;border:1px solid #307b68;border-radius:24px}
 #timerBox button{width:170px;height:64px}
+.brand{width:50px;height:50px;vertical-align:middle;margin:-9px 6px -6px 0;border-radius:13px}
+#stageTop .brand{width:44px;height:44px}
+#number{z-index:90;top:26px;left:420px;font:bold 24px Arial;box-shadow:0 6px 22px #05232d}
+#sleeve{background:radial-gradient(circle,#244354,#071823);border:1px solid rgba(255,255,255,.16)}
+#sleeve img.station{width:auto;height:auto;max-width:240px;max-height:240px;left:50%;top:50%;transform:translate(-50%,-50%);-webkit-transform:translate(-50%,-50%);border-radius:16px;box-shadow:0 0 0 12px white,0 10px 42px #081524}
+#sleeve img.defaultMark{width:280px;height:280px;left:70px;top:70px;border-radius:70px}
+i img.defaultMark,#sleeve img.defaultMark{background:#08222e}

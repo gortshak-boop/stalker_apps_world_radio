@@ -8,7 +8,10 @@ function resize() {
 }
 window.onresize = resize;
 resize();
-var menus, moods = [], ids = ["morning", "drive", "focus", "friday", "chill", "jazz", "retro"];
+var menus, moods = [], ids = ["morning", "drive", "focus", "friday", "chill", "jazz", "retro","sport","love","evening","sleep","kids"];
+var themes=[/morning|breakfast|acoustic/,/road trip|driving|classic rock/,/focus|study|lofi|lo-fi|minimal/,/party|disco|club dance/,/relax|chillout|downtempo/,/jazz/,/retro|oldies|80s|90s/,/fitness|workout|gym|running|high energy/,/romantic|love songs|ballad/,/lounge|smooth|bossa nova/,/sleep|meditation|nature sounds|ambient/,/children|kids|lullaby|дитяч/];
+var moodOrder=[0,1,2,7,3,6,5,8,9,4,10,11];
+function moodMatch(s,i){i=moodOrder[i];return s[4].indexOf(ids[i])>=0 || themes[i].test(s[2]);}
 var countries = {},
   genres = [
     "pop",
@@ -42,7 +45,7 @@ function save(k, v) {
   try {
     localStorage["wr." + k] = JSON.stringify(v);
   } catch (e) {
-    el("status").textContent = ui[16];
+    storageWarning(k);
   }
 }
 var fav = read("fav"),
@@ -54,7 +57,7 @@ var fav = read("fav"),
   rows = [],
   current = null,
   a = el("audio"),
-  mag = window.gSTB,
+  mag = device(),
   timer = 0,
   query = "",
   groups = false;
@@ -94,7 +97,7 @@ function render() {
           case 3:
             return s[2].toLowerCase().indexOf(filter) >= 0;
           case 4:
-            return s[4].indexOf(ids[moods.indexOf(filter)]) >= 0;
+            return moodMatch(s,moods.indexOf(filter));
           case 5:
             return fav.indexOf(s[3]) >= 0;
           case 6:
@@ -180,7 +183,7 @@ function statusText(t) {
   lastStatus = t;
   if(t===23||t===26||t===27){cancelTrack();el("song").textContent=current?current[0]:ui[35];}
   if(t===22||t===25)paintPlayer();
-  el("status").textContent = ui[t];
+  el("status").textContent = ui[t===25?22:t];
 }
 function stop() {
   cancelTrack();
@@ -263,6 +266,7 @@ function back() {
     pos = 0;
   } else {
     stop();
+    if(closeRadio())return;
     var m = location.search.match(/[?&]referrer=([^&]+)/),
       target = document.createElement("a");
     try {
@@ -278,7 +282,9 @@ function back() {
   }
 }
 document.onkeydown = function (e) {
-  var k = e.keyCode;
+  var k = remoteCode(e);
+  if(k>=48&&k<=57)digitAt=Date.now();
+  if(full&&!sleeping&&k>=48&&k<=57)hidePlayer();
   if(playerKey(k)){e.preventDefault();return;}
   if(inputKey(e,k)){e.preventDefault();return;}
   if (k === 48 || k === 96) { e.preventDefault(); changeLanguage(); return; }

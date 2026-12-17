@@ -9,11 +9,11 @@ function detectLanguage() {
   var m = location.search.match(/[?&](?:lang|language|locale)=([^&]+)/i), code;
   try { code = localeCode(m && decodeURIComponent(m[1])); } catch (e) {}
   if (code) return code;
-  try { code = localeCode(window.gSTB.GetUILanguage()); } catch (e) {}
+  try { code = localeCode(device().GetUILanguage()); } catch (e) {}
   if (code) return code;
-  try { code = localeCode(window.gSTB.GetEnv("language")); } catch (e) {}
+  try { code = localeCode(device().GetEnv("language")); } catch (e) {}
   if (code) return code;
-  try { code = localeCode(window.gSTB.GetEnv("lang")); } catch (e) {}
+  try { code = localeCode(device().GetEnv("lang")); } catch (e) {}
   if (code) return code;
   try {
     m = document.cookie.match(/(?:^|;\s*)(?:stb_lang|language|locale|lang)=([^;]+)/);
@@ -40,10 +40,16 @@ function translate() {
   document.documentElement.lang = language;
   ui = labels[language].split("|");
   menus = ui.slice(0,8).concat(words[language][0]);
-  moods = ui.slice(8,15);
+  moods = ui.slice(8,15).concat({
+    uk:["Спорт","Романтика","Вечір","Для сну","Для дітей"],
+    ru:["Спорт","Романтика","Вечер","Для сна","Для детей"],
+    en:["Workout","Romance","Evening","Sleep","Kids"]
+  }[language]);
+  var sourceMoods=moods;
+  moods=moodOrder.map(function(i){return sourceMoods[i];});
   genreNames = ui.slice(37);
   if (moodIndex >= 0) filter = moods[moodIndex];
-  if(typeof territories!=="undefined")Object.keys(territories[language]).forEach(function(c){countries[c]=territories[language][c];});
+  if(typeof territories!=="undefined")Object.keys(territories[language]).forEach(function(c){if(c) countries[c]=territories[language][c];});
   var translated = (countryLabels[language] || "").split("|");
   names.forEach(function(n,i){countries[n.slice(0,2)] = translated[i] || n.slice(3);});
   el("language").textContent = "0  " + ui[33] + " · " + (mode==="auto" ? ui[34]+" " : "") + language.toUpperCase();
@@ -63,5 +69,6 @@ function displayName(value) {
 }
 function artwork(s) {
   var id = logoMap[s[3]];
-  return id ? '<img src="img/stations/'+id+'.png" onerror="this.style.display=\'none\'" alt="">' : "";
+  var src=id?"img/stations/"+id+".png":"img/brand.png";
+  return '<img class="'+(id?'station':'defaultMark')+'" src="'+src+'" onerror="this.onerror=null;this.className=\'defaultMark\';this.src=\'img/brand.png\'" alt="">';
 }

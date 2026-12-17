@@ -50,7 +50,7 @@ function paintPlayer(){
   el("detail").innerHTML=flag(s[1])+esc([track?s[0]:countries[s[1]],s[5],"№ "+(stations.indexOf(s)+1),"OK · "+w[5]].filter(Boolean).join(" · "));
   if(!full)return;
   el("ambient").innerHTML=pic;
-  el("sleeve").innerHTML="♫"+pic;
+  el("sleeve").innerHTML=pic;
   el("source").innerHTML=flag(s[1])+esc(s[0])+"　·　"+esc(s[5]);
   el("track").textContent=track?track.title:s[0];
   el("artist").textContent=track?track.artist:w[1];

@@ -52,7 +52,7 @@ function inputKey(e,k) {
     digits=(digits+String(n)).slice(-5);
     clearTimeout(numberTimer);
     el("number").textContent=words[language][4]+" "+digits+" · OK";
-    numberTimer=setTimeout(function(){digits="";el("number").textContent="";},4000);
+    numberTimer=setTimeout(function(){if(digits)inputKey({},13);},3000);
     return true;
   }
   if(digits){
@@ -67,15 +67,15 @@ function inputKey(e,k) {
   return false;
 }
 function flag(code){
-  return flags.indexOf(code)>=0?'<img class="flag" src="img/flags/'+code.toLowerCase()+'.png" alt="'+code+'">':esc(code)+" ";
+  return code && countries[code]?'<img class="flag" src="img/flags/'+code.toLowerCase()+'.png" alt="'+code+'">':"";
 }
-var art=["disc-3","guitar","music-2","disco-ball","piano","audio-lines","newspaper","waves","star","headphones","radio","cassette-tape","sunrise","car-front","target","party-popper","sunset","drum","turntable"];
+var art=["disc-3","guitar","music-2","disco-ball","piano","audio-lines","newspaper","waves","star","headphones","radio","cassette-tape","sunrise","car-front","target","party-popper","sunset","drum","turntable","audio-lines","music-2","sunset","waves","star"];
 var colors=["#a73870","#ae442b","#8c5421","#6449b3","#31538b","#166684","#11645d","#376c94","#984566","#486599","#9a6324","#5f4991"];
 var totals={};
 function category(s,i,name){
-  var j=tab===4?i+12:i, id=tab+"-"+i;
+  var j=tab===4?moodOrder[i]+12:i, id=tab+"-"+i;
   if(totals[id]===undefined)totals[id]=stations.filter(function(st){
-    return tab===2?st[1]===s:tab===3?st[2].toLowerCase().indexOf(s)>=0:st[4].indexOf(ids[i])>=0;
+    return tab===2?st[1]===s:tab===3?st[2].toLowerCase().indexOf(s)>=0:moodMatch(st,i);
   }).length;
   var image=tab===2?flag(s):'<img class="art" src="img/art/'+art[j]+'.svg" alt="">';
   return '<article onclick="selectRow('+i+')" class="group '+(!left&&i===pos?'focus':'')+'" style="background-color:'+colors[j%12]+'">'+image+'<strong>'+esc(name)+'</strong><span>'+words[language][6]+' · '+totals[id]+'</span></article>';

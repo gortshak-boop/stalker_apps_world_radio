@@ -146,7 +146,7 @@
     #keys b:nth-child(5){color:#72aeff}
   </style><link rel="stylesheet" href="tv.css">
   <main>
-    <header><em>▂▅▇▃</em> World Radio <small id="clock"></small><span id="language" onclick="changeLanguage()"></span></header>
+    <header><img class="brand" src="img/small.png" alt=""> World Radio <small id="clock"></small><span id="language" onclick="changeLanguage()"></span></header>
     <nav id="menu"></nav>
     <section>
       <aside id="count"></aside>
@@ -157,21 +157,21 @@
       <div id="meter"><u style="animation-delay:-0.14s;-webkit-animation-delay:-0.14s"></u><u style="animation-delay:-0.48s;-webkit-animation-delay:-0.48s"></u><u style="animation-delay:-0.30s;-webkit-animation-delay:-0.30s"></u><u style="animation-delay:-0.60s;-webkit-animation-delay:-0.60s"></u><u style="animation-delay:-0.21s;-webkit-animation-delay:-0.21s"></u><u style="animation-delay:-0.50s;-webkit-animation-delay:-0.50s"></u><u style="animation-delay:-0.39s;-webkit-animation-delay:-0.39s"></u></div><aside id="status"></aside>
       <span id="song">Виберіть станцію</span><span id="detail"></span>
     </footer>
-    <div id="keys"></div><div id="number"></div><div id="overlay"><div id="panel"></div></div>
+    <div id="keys"></div><div id="overlay"><div id="panel"></div></div>
 <div id="stage" onclick="hidePlayer()">
   <div id="ambient"></div>
-  <div id="stageTop"><span id="stageClock"></span><b>▂▅▇▃</b> World Radio</div>
+  <div id="stageTop"><span id="stageClock"></span><img class="brand" src="img/small.png" alt=""> World Radio</div>
   <div id="sleeve"></div>
   <div id="info"><div id="source"></div><div id="track"></div><span id="artist"></span>
   <div id="historyTitle"></div><div id="historyRows"></div></div>
   <div id="return"></div>
 </div>
 <div id="sleep"><div id="timerBox"></div></div>
-</main>
+<div id="number"></div></main>
   <audio id="audio"></audio>
   <script src="stations.js"></script>
   <script src="extra.js"></script>
   <script src="logos.js?v=040"></script>
   <script src="locale.js"></script>
-  <script src="controls.js"></script><script src="player.js"></script><script src="radio.js"></script>
+  <script src="controls.js"></script><script src="player.js"></script><script src="remote.js"></script><script src="radio.js"></script>
 </html>
