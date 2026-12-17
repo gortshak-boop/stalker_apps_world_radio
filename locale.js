@@ -43,6 +43,7 @@ function translate() {
   moods = ui.slice(8,15);
   genreNames = ui.slice(37);
   if (moodIndex >= 0) filter = moods[moodIndex];
+  if(typeof territories!=="undefined")Object.keys(territories[language]).forEach(function(c){countries[c]=territories[language][c];});
   var translated = (countryLabels[language] || "").split("|");
   names.forEach(function(n,i){countries[n.slice(0,2)] = translated[i] || n.slice(3);});
   el("language").textContent = "0  " + ui[33] + " · " + (mode==="auto" ? ui[34]+" " : "") + language.toUpperCase();

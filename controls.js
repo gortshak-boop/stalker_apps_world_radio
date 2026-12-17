@@ -49,7 +49,7 @@ function inputKey(e,k) {
   }
   var n=k>=96&&k<=105?k-96:k-48;
   if(n>=0&&n<=9&&(digits||n)){
-    digits=(digits+String(n)).slice(-4);
+    digits=(digits+String(n)).slice(-5);
     clearTimeout(numberTimer);
     el("number").textContent=words[language][4]+" "+digits+" · OK";
     numberTimer=setTimeout(function(){digits="";el("number").textContent="";},4000);
@@ -67,7 +67,7 @@ function inputKey(e,k) {
   return false;
 }
 function flag(code){
-  return countries[code]?'<img class="flag" src="img/flags/'+code.toLowerCase()+'.png" alt="'+code+'">':"";
+  return flags.indexOf(code)>=0?'<img class="flag" src="img/flags/'+code.toLowerCase()+'.png" alt="'+code+'">':esc(code)+" ";
 }
 var art=["disc-3","guitar","music-2","disco-ball","piano","audio-lines","newspaper","waves","star","headphones","radio","cassette-tape","sunrise","car-front","target","party-popper","sunset","drum","turntable"];
 var colors=["#a73870","#ae442b","#8c5421","#6449b3","#31538b","#166684","#11645d","#376c94","#984566","#486599","#9a6324","#5f4991"];

@@ -72,9 +72,17 @@ function esc(s) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;");
 }
-var pageSize = 12;
+var pageSize = 12, lastKey="", cachedRows=[];
+stations.forEach(function(s,i){s.number=i+1;});
+if(typeof flags==="undefined")window.flags=Object.keys(countries);
+
 function render() {
   groups = tab >= 2 && tab <= 4 && !filter;
+  var key=JSON.stringify([tab,filter,query,language]);
+  if(tab===0)rows=stations;
+  else if(key===lastKey && tab!==5 && tab!==6)rows=cachedRows;
+  else {
+  var needle=query.toLowerCase();
   rows = groups
     ? [Object.keys(countries), genres, moods][tab - 2]
     : stations.filter(function (s) {
@@ -92,13 +100,16 @@ function render() {
           case 6:
             return recent.indexOf(s[3]) >= 0;
           case 7:
-            return (
-              (s[0] + " " + s[2] + " " + genres.map(function(g,i){return s[2].toLowerCase().indexOf(g)>=0 ? genreNames[i] : "";}).join(" ")).toLowerCase().indexOf(query.toLowerCase()) >=
-              0
-            );
+            if(!needle || (s[0]+" "+s[2]).toLowerCase().indexOf(needle)>=0)return true;
+            for(var j=0;j<genres.length;j++){
+              if(genreNames[j].toLowerCase().indexOf(needle)>=0 && s[2].toLowerCase().indexOf(genres[j])>=0)return true;
+            }
+            return false;
         }
         return true;
       });
+  lastKey=key;cachedRows=rows;
+  }
   if (tab == 6)
     rows.sort(function (x, y) {
       return recent.indexOf(x[3]) - recent.indexOf(y[3]);
@@ -128,7 +139,7 @@ function render() {
         ? ui[17]
         : s[1] + " · " + s[5] + (fav.indexOf(s[3]) >= 0 ? " ★" : "");
     if(groups){html+=category(s,i,name);continue;}
-    sub = (stations.indexOf(s)+1)+" · "+(s[5]||s[1]);
+    sub = s.number+" · "+(s[5]||s[1]);
     html +=
       '<article onclick="selectRow(' +
       i +

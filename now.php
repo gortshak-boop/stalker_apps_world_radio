@@ -3,11 +3,11 @@
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 @ini_set('display_errors','0');
-if (!isset($_GET['id']) || !is_string($_GET['id']) || !preg_match('/^[0-9]{1,4}$/D',$_GET['id']) || !function_exists('curl_init')) exit('{}');
+if (!isset($_GET['id']) || !is_string($_GET['id']) || !preg_match('/^[0-9]{1,5}$/D',$_GET['id']) || !function_exists('curl_init')) exit('{}');
 $id=(int)$_GET['id'];
-$list=json_decode(trim(substr(file_get_contents(__DIR__.'/stations.js'),13)," ;\r\n"),true);
-if (!isset($list[$id][3])) exit('{}');
-$url=$list[$id][3];
+$list=json_decode(file_get_contents(__DIR__."/streams/".(int)floor($id/500).".json"),true);
+if (!isset($list[$id%500])) exit("{}");
+$url=$list[$id%500];
 $dir=sys_get_temp_dir().'/wr50-'.sha1(__DIR__);
 if ((!is_dir($dir) && !@mkdir($dir,0700)) || is_link($dir) || (fileperms($dir)&0077) || (function_exists('posix_geteuid') && fileowner($dir)!==posix_geteuid())) exit('{}');
 $file=$dir.'/'.sha1($url).'.json';
@@ -39,7 +39,7 @@ function getData($url,$icy=false,$image=false){
     $c=curl_init($url);$data='';$step=0;$title='';
     curl_setopt_array($c,array(CURLOPT_RESOLVE=>array("$host:$port:$ip"),CURLOPT_IPRESOLVE=>CURL_IPRESOLVE_V4,
         CURLOPT_FOLLOWLOCATION=>false,CURLOPT_CONNECTTIMEOUT=>2,CURLOPT_TIMEOUT=>5,
-        CURLOPT_USERAGENT=>'WorldRadio/0.5',CURLOPT_HTTPHEADER=>$icy?array('Icy-MetaData: 1'):array(),
+        CURLOPT_USERAGENT=>'WorldRadio/0.6',CURLOPT_HTTPHEADER=>$icy?array('Icy-MetaData: 1'):array(),
         CURLOPT_HEADERFUNCTION=>function($ch,$line)use(&$step){
             if(preg_match('/^icy-metaint:\s*(\d+)/i',$line,$m)) $step=(int)$m[1];
             return strlen($line);

@@ -101,6 +101,12 @@ function playerKey(k){
   }
   if(blue){openSleep();return true;}
   if(full&&(k===38||k===40)){historyOffset=Math.max(0,historyOffset+(k===38?-1:1));paintPlayer();return true;}
+  if(full && (k===37 || k===39)){
+    var index=rows.indexOf(current);
+    if(index<0 || tab===6){choose(0);index=current.number-1;}
+    var next=(index+(k===37?-1:1)+rows.length)%rows.length;
+    hidePlayer();selectRow(next);showPlayer();return true;
+  }
   if(full){hidePlayer();return !stopKey;}
   if(current && (k===457||k===73||(k===13&&!left&&rows[pos]===current&&(lastStatus===22||lastStatus===25)))){
     showPlayer();return true;
