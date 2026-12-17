@@ -36,7 +36,7 @@ function save(k, v) {
     storageWarning(k);
   }
 }
-var fav = read("fav"),
+var fav = favoriteStore.load(),
   recent = read("recent"),
   tab = 0,
   left = false,
@@ -247,6 +247,7 @@ function back() {
     pos = 0;
   } else {
     stop();
+    detachMenu();
     if(closeRadio())return;
     var m = location.search.match(/[?&]referrer=([^&]+)/),
       target = document.createElement("a");
@@ -318,7 +319,7 @@ document.onkeydown = function (e) {
           j = fav.indexOf(u);
         if (j < 0) fav.push(u);
         else fav.splice(j, 1);
-        save("fav", fav);
+        if(!favoriteStore.write(fav))storageWarning("fav");
       }
       break;
     case 114:

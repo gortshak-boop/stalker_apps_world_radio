@@ -1,4 +1,4 @@
-"""World Radio 0.9.0, Python 3.8+. Run outside the web root with the app directory as argument."""
+"""World Radio 0.10.0, Python 3.8+. Run outside the web root with the app directory as argument."""
 import collections,fcntl,io,json,os,re,sys,tempfile,urllib.request,zipfile
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -6,7 +6,7 @@ root=Path(sys.argv[1]).resolve()
 os.chdir(root)
 lock=os.open('.',os.O_RDONLY)
 fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-assert json.loads(Path('package.json').read_text())['version']=='0.9.0'
+assert json.loads(Path('package.json').read_text())['version']=='0.10.0'
 def dump(v):
     return json.dumps(v,ensure_ascii=False,separators=(',',':')).replace(chr(8232),' ').replace(chr(8233),' ')
 def download(url):

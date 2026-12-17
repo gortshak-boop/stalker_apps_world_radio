@@ -160,17 +160,28 @@
     <div id="keys"></div><div id="overlay"><div id="panel"></div></div>
 <div id="stage" onclick="hidePlayer()">
   <div id="ambient"></div>
-  <div id="stageTop"><span id="stageClock"></span><img class="brand" src="img/small.png" alt=""> World Radio</div>
+  <div id="stageTop"><span id="stageClock"></span><img class="brand" src="img/brand.png" alt=""> World Radio</div>
   <div id="sleeve"></div>
   <div id="info"><div id="source"></div><div id="track"></div><span id="artist"></span>
   <div id="historyTitle"></div><div id="historyRows"></div></div>
-  <div id="health"></div><div id="return"></div>
+  <div id="return"></div>
 </div>
 <div id="sleep"><div id="timerBox"></div></div>
 <div id="number"></div></main>
   <audio id="audio"></audio>
   <script src="stations.js"></script>
-  <script src="extra.js"></script>
+  <script>var catalogBase="";</script>
+  <script src="catalog.php"></script>
+  <script>
+    if(catalogBase)document.write('<script src="../0.9.0/extra.js"><\/script>');
+  </script>
+  <script>
+    if(typeof genreList==="undefined"){
+      catalogBase="";
+      document.write('<script src="extra.js"><\/script>');
+    }
+  </script>
+  <script src="favorites.js"></script>
   <script src="logos.js"></script><script src="playback.js"></script>
   <script src="locale.js"></script>
   <script src="controls.js"></script><script src="player.js"></script><script src="remote.js"></script><script src="radio.js"></script>

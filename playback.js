@@ -1,9 +1,9 @@
 // Keep the selected station number and favorites stable when changing streams.
 var streamIndex=-1, choice=0, attempt=0, waiting=null;
 var streamWords={
-  uk:["Резерв","Потік","кбіт/с","Є у перевірці Radio Browser","Немає підтвердження Radio Browser"],
-  ru:["Резерв","Поток","кбит/с","Есть в проверке Radio Browser","Нет подтверждения Radio Browser"],
-  en:["Backup","Stream","kbps","Listed as working by Radio Browser","Unconfirmed by Radio Browser"]
+  uk:["Резерв","Потік","кбіт/с"],
+  ru:["Резерв","Поток","кбит/с"],
+  en:["Backup","Stream","kbps"]
 };
 function alternatives(s){return s && backups[s.number-1] || [];}
 function qualityText(){

@@ -15,7 +15,7 @@ function pollTrack(){
   var s=current, run=serial;
   if(!s)return;
   var x=request=new XMLHttpRequest();
-  x.open("GET","now.php?id="+streamIndex,true);
+  x.open("GET",catalogBase+"now.php?id="+streamIndex,true);
   x.timeout=13000;
   x.onreadystatechange=function(){
     if(run!==serial||x.readyState!==4||current!==s)return;
@@ -38,7 +38,7 @@ function picture(){
   if(!current)return "";
   var logo=artwork(current);
   if(track && /^now\.php\?id=\d+&art=[a-f0-9]{40}$/.test(track.image||"")){
-    return logo+'<img class="album" referrerpolicy="no-referrer" src="'+esc(track.image)+'" onerror="this.style.display=\'none\'" alt="">';
+    return logo+'<img class="album" referrerpolicy="no-referrer" src="'+esc(catalogBase+track.image)+'" onerror="this.style.display=\'none\'" alt="">';
   }
   return logo;
 }
@@ -58,7 +58,7 @@ function paintPlayer(){
   setPicture("ambient",pic);
   setPicture("sleeve",pic);
   el("source").innerHTML=flag(s[1])+esc(s[0])+"　·　"+esc(qualityText());
-  el("health").textContent=streamWords[language][checked.charAt(streamIndex)==="1"?3:4];
+
   el("track").textContent=track?track.title:s[0];
   el("artist").textContent=track?track.artist:w[1];
   var begin=track?1:0;
@@ -67,7 +67,13 @@ function paintPlayer(){
   el("historyRows").innerHTML=tracks.slice(begin+historyOffset,begin+historyOffset+4).map(function(row){
     return '<div><b>'+esc(row.time)+'</b> '+esc(row.artist+" — "+row.title)+'</div>';
   }).join("")||w[6];
-  el("return").textContent="OK / BACK   "+w[3]+"　　　 F1   "+ui[31]+"　　　 F4   "+w[4]+(alternatives(s).length?"　　 F3   "+streamWords[language][1]+" "+(choice+1)+"/"+(alternatives(s).length+1):"");
+  function hint(style,key,label){
+    return '<span class="hint"><b class="'+style+'">'+key+'</b>'+esc(label)+'</span>';
+  }
+  el("return").innerHTML=hint("exitKey","OK / BACK",w[3])+hint("stopKey","F1",ui[31])+
+    (alternatives(s).length?hint("streamKey","F3",streamWords[language][1]+" "+(choice+1)+"/"+(alternatives(s).length+1)):"")+
+    hint("sleepKey","F4",w[4])+
+    hint("menuKey","MENU",{uk:"Головне меню",ru:"Главное меню",en:"Main menu"}[language]);
   el("stageClock").textContent=el("clock").textContent;
 }
 function showPlayer(){

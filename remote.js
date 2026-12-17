@@ -29,3 +29,24 @@ function storageWarning(k){
   clearTimeout(numberTimer);
   numberTimer=setTimeout(function(){if(!digits)el("number").textContent="";},2200);
 }
+
+// The portal may retain keyboard focus while the radio iframe is visible.
+function portalMenu(e){
+  var k=e.keyCode||e.which, configured=0;
+  try{configured=Number(parent.key && parent.key.MENU);}catch(ignore){}
+  if(!(configured && k===configured) && k!==122 && k!==93 &&
+     e.key!=="Menu" && e.key!=="ContextMenu" && e.code!=="ContextMenu")return;
+  e.preventDefault();
+  if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+  detachMenu();
+  left=true;
+  back();
+}
+function detachMenu(){
+  try{if(parent!==window)parent.removeEventListener("keydown",portalMenu,true);}catch(ignore){}
+}
+window.addEventListener("keydown",portalMenu,true);
+window.addEventListener("unload",detachMenu,false);
+try{
+  if(parent!==window && parent.worldRadioClose)parent.addEventListener("keydown",portalMenu,true);
+}catch(ignore){}
