@@ -69,6 +69,7 @@ function displayName(value) {
 }
 function artwork(s) {
   var id = logoMap[s[3]];
-  var src=id?"img/stations/"+id+".png":"img/brand.png";
-  return '<img class="'+(id?'station':'defaultMark')+'" src="'+src+'" onerror="this.onerror=null;this.className=\'defaultMark\';this.src=\'img/brand.png\'" alt="">';
+  var remote=!id&&remoteLogos.charAt(s.number-1)==="1";
+  var src=id?"img/stations/"+id+".png":remote?"logo.php?id="+(s.number-1):"img/brand.png";
+  return '<img class="'+(id||remote?'station':'defaultMark')+'" src="'+src+'" onerror="this.onerror=null;this.className=\'defaultMark\';this.src=\'img/brand.png\'" alt="">';
 }

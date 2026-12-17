@@ -15,7 +15,7 @@ function pollTrack(){
   var s=current, run=serial;
   if(!s)return;
   var x=request=new XMLHttpRequest();
-  x.open("GET","now.php?id="+stations.indexOf(s),true);
+  x.open("GET","now.php?id="+streamIndex,true);
   x.timeout=13000;
   x.onreadystatechange=function(){
     if(run!==serial||x.readyState!==4||current!==s)return;
@@ -45,13 +45,14 @@ function picture(){
 function paintPlayer(){
   if(!current)return;
   var s=current, w=playerWords[language], pic=picture(), line=track?track.artist+" — "+track.title:s[0];
-  el("cover").innerHTML="♫"+pic;
+  el("cover").innerHTML=pic;
   el("song").textContent=line;
-  el("detail").innerHTML=flag(s[1])+esc([track?s[0]:countries[s[1]],s[5],"№ "+(stations.indexOf(s)+1),"OK · "+w[5]].filter(Boolean).join(" · "));
+  el("detail").innerHTML=flag(s[1])+esc([track?s[0]:countries[s[1]],qualityText(),"№ "+(stations.indexOf(s)+1),"OK · "+w[5]].filter(Boolean).join(" · "));
   if(!full)return;
   el("ambient").innerHTML=pic;
   el("sleeve").innerHTML=pic;
-  el("source").innerHTML=flag(s[1])+esc(s[0])+"　·　"+esc(s[5]);
+  el("source").innerHTML=flag(s[1])+esc(s[0])+"　·　"+esc(qualityText());
+  el("health").textContent=streamWords[language][checked.charAt(streamIndex)==="1"?3:4];
   el("track").textContent=track?track.title:s[0];
   el("artist").textContent=track?track.artist:w[1];
   var begin=track?1:0;
@@ -60,7 +61,7 @@ function paintPlayer(){
   el("historyRows").innerHTML=tracks.slice(begin+historyOffset,begin+historyOffset+4).map(function(row){
     return '<div><b>'+esc(row.time)+'</b> '+esc(row.artist+" — "+row.title)+'</div>';
   }).join("")||w[6];
-  el("return").textContent="OK / BACK   "+w[3]+"　　　 F1   "+ui[31]+"　　　 F4   "+w[4];
+  el("return").textContent="OK / BACK   "+w[3]+"　　　 F1   "+ui[31]+"　　　 F4   "+w[4]+(alternatives(s).length?"　　 F3   "+streamWords[language][1]+" "+(choice+1)+"/"+(alternatives(s).length+1):"");
   el("stageClock").textContent=el("clock").textContent;
 }
 function showPlayer(){
@@ -101,6 +102,7 @@ function playerKey(k){
   }
   if(blue){openSleep();return true;}
   if(full&&(k===38||k===40)){historyOffset=Math.max(0,historyOffset+(k===38?-1:1));paintPlayer();return true;}
+  if(full && (k===114||k===405) && alternatives(current).length){playStream((choice+1)%(alternatives(current).length+1));return true;}
   if(full && (k===37 || k===39)){
     var index=rows.indexOf(current);
     if(index<0 || tab===6){choose(0);index=current.number-1;}

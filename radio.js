@@ -148,10 +148,7 @@ function render() {
       i +
       ')" class="' +
       (!left && i == pos ? "focus" : "") + (s === current ? " playing" : "") +
-      '"><i style="background:' +
-      ["#116a60", "#69459b", "#994446", "#34588b", "#976022"][i % 5] +
-      '">' +
-      esc(name.slice(0, 2).toUpperCase()) + (groups ? "" : artwork(s)) +
+      '"><i class="brandTile">' + artwork(s) +
       "</i><strong>" +
       esc(name) +
       "</strong><span>" +
@@ -186,9 +183,10 @@ function statusText(t) {
   el("status").textContent = ui[t===25?22:t];
 }
 function stop() {
+  stopAttempt();choice=0;streamIndex=-1;
   cancelTrack();
   current = null;
-  el("cover").innerHTML = "♫";
+  el("cover").className="";el("cover").innerHTML = "♫";
   el("song").textContent = ui[35];
   if (mag) { try { mag.Stop(); } catch (err) { statusText(20); return; } }
   else {
@@ -198,12 +196,6 @@ function stop() {
   }
   statusText(21);
 }
-a.onplaying = function () {
-  if (current) statusText(22);
-};
-a.onerror = function () {
-  if (current) statusText(23);
-};
 function selectRow(i) {
   left = false;
   pos = i;
@@ -217,22 +209,10 @@ function selectRow(i) {
   if (current) stop();
   idleAt=Date.now();
   current = s;
-  el("cover").innerHTML = "♫" + artwork(s);
+  el("cover").className="brandTile";el("cover").innerHTML=artwork(s);
   el("song").textContent = s[0];
-  statusText(24);
+  playStream(0);
   try {
-    if (mag) {
-      mag.Play("ffmpeg " + s[3]);
-      statusText(25);
-    } else {
-      a.src = s[3];
-      var p = a.play();
-      if (p && p.catch)
-        p.catch(function () {
-          if (current === s) statusText(26);
-        });
-    }
-    try { pollTrack(); } catch (ignored) {}
     recent = [s[3]]
       .concat(
         recent.filter(function (u) {

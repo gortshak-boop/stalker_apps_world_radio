@@ -52,4 +52,8 @@ footer{cursor:pointer}
 #sleeve{background:radial-gradient(circle,#244354,#071823);border:1px solid rgba(255,255,255,.16)}
 #sleeve img.station{width:auto;height:auto;max-width:240px;max-height:240px;left:50%;top:50%;transform:translate(-50%,-50%);-webkit-transform:translate(-50%,-50%);border-radius:16px;box-shadow:0 0 0 12px white,0 10px 42px #081524}
 #sleeve img.defaultMark{width:280px;height:280px;left:70px;top:70px;border-radius:70px}
-i img.defaultMark,#sleeve img.defaultMark{background:#08222e}
+i img.defaultMark,#sleeve img.defaultMark{background:transparent}
+#health{position:absolute;left:70px;top:586px;width:1140px;text-align:center;color:#c6d7dd;font:18px Arial} #source{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+article i.brandTile,#cover.brandTile{background:transparent!important;color:transparent}
+header .brand,#stageTop .brand{border-radius:0}
+#sleeve img.defaultMark{border-radius:0}

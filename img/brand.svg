@@ -1,7 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-<defs><linearGradient id="a" x2="1" y2="1"><stop stop-color="#81ffd6"/><stop offset=".53" stop-color="#25e6bb"/><stop offset="1" stop-color="#42b5ff"/></linearGradient></defs>
-<rect width="128" height="128" rx="32" fill="#08222e"/>
-<g fill="none" stroke="url(#a)" stroke-linecap="round" stroke-width="9">
-<path d="M20 48A47 47 0 0 1 99 33 M108 80A47 47 0 0 1 29 95"/>
-<path stroke="#55efcd" d="M18 68v1m16-12v17m15-30v39m15-49v60m15-49v38m15-29v17m16-12v1"/>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="sea" x1=".2" x2=".65" y2="1"><stop stop-color="#41bbed"/><stop offset="1" stop-color="#267dcc"/></linearGradient>
+<linearGradient id="pads" x1="0" x2=".7" y2="1"><stop stop-color="#20395f"/><stop offset="1" stop-color="#101e3e"/></linearGradient>
+</defs>
+<g stroke="#a8e6ff" stroke-width="21" fill="none" stroke-linecap="round">
+<path d="M23 280Q7 194 62 121M343 26C439 60 504 164 489 262M342 53Q419 80 453 163M461 192l1 2M465 224v2M81 270V225M426 258V224M81 251C95 55 389 45 425 246"/>
+</g><g stroke="#1c2d48" stroke-width="14" fill="none" stroke-linecap="round">
+<path d="M23 280Q7 194 62 121M343 26C439 60 504 164 489 262M342 53Q419 80 453 163M461 192l1 2M465 224v2M81 270V225M426 258V224M81 251C95 55 389 45 425 246"/>
+</g>
+<path fill="url(#sea)" fill-rule="evenodd" d="M174 185Q157 176 167 168C212 113 289 112 343 161Q336 170 330 164Q313 149 294 153C282 155 296 174 282 170C265 164 256 175 249 163Q234 149 235 169Q235 178 227 185C230 194 241 177 242 194L242 205Q240 210 254 222L251 234L241 240L234 252Q231 282 244 287Q255 292 254 308L255 346C274 353 290 316 306 301Q318 288 300 296L292 293L281 261Q288 245 300 281L335 258Q303 239 314 236L351 247L368 288C371 368 255 422 182 361Q154 337 155 308C154 284 155 278 174 279L179 289L185 282Q175 236 203 234Q211 234 214 225Q219 211 210 222L199 206L190 204L198 194L213 187Q177 171 174 185Z M210 157C201 157 203 172 210 170C215 169 217 157 210 157Z M177 303Q176 291 186 299L193 311L224 320L213 341L217 356L185 330Q178 325 177 303Z M291 325Q289 355 300 326Z"/>
+<g fill="url(#pads)" stroke="#a8e6ff" stroke-width="3">
+<rect x="65" y="258" width="57" height="118" rx="28" transform="rotate(-8 94 317)"/>
+<rect x="93" y="225" width="51" height="165" rx="23" transform="rotate(-5 118 307)"/>
+<rect x="391" y="255" width="59" height="120" rx="29" transform="rotate(8 420 315)"/>
+<path d="M383 239Q387 215 416 238L416 261L401 373Q393 401 372 386Q367 382 370 363Z"/>
+</g>
+<rect x="96" y="403" width="320" height="53" rx="26" fill="#2da4e3"/>
+<text x="256" y="442" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="bold" letter-spacing="5" fill="white" textLength="294" lengthAdjust="spacingAndGlyphs">WORLD RADIO</text>
+</svg>
