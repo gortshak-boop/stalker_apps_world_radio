@@ -20,7 +20,12 @@ def patch(base):
         raise SystemExit('Unexpected stb.class.php. No changes.')
     return base.replace(anchor,b"        $wrInstalled = in_array('external_world-radio', $installed_apps, true);\n\n"+anchor).replace(result,block+result)
 def mysql(sql):
-    return subprocess.check_output(['mysql','--batch','--skip-column-names','-u','root','-p','stalker_db'],input=sql.encode()).decode().strip()
+    if not sys.stdin.isatty():
+        raise SystemExit('Run from an interactive SSH terminal to enter the MySQL password.')
+    proc=subprocess.run(['mysql','--batch','--skip-column-names','-u','root','-p','stalker_db','-e',sql],stdout=subprocess.PIPE)
+    if proc.returncode:
+        raise SystemExit('MySQL failed. PHP unchanged. Check the error above and run check before retrying.')
+    return proc.stdout.decode().strip()
 covered="""SELECT DISTINCT pp.plan_id FROM package_in_plan pp
 JOIN services_package sp ON sp.id=pp.package_id
 JOIN service_in_package si ON si.package_id=sp.id
