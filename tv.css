@@ -57,3 +57,6 @@ i img.defaultMark,#sleeve img.defaultMark{background:transparent}
 article i.brandTile,#cover.brandTile{background:transparent!important;color:transparent}
 header .brand,#stageTop .brand{border-radius:0}
 #sleeve img.defaultMark{border-radius:0}
+
+.group strong.longLabel{font-size:17px;letter-spacing:-.25px}
+article.brandTile,i.brandTile img.defaultMark{border-radius:0}

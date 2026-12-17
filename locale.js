@@ -47,7 +47,7 @@ function translate() {
   }[language]);
   var sourceMoods=moods;
   moods=moodOrder.map(function(i){return sourceMoods[i];});
-  genreNames = ui.slice(37);
+  genreNames = genreList.map(function(g){return g[{uk:1,en:2,ru:3}[language]];});
   if (moodIndex >= 0) filter = moods[moodIndex];
   if(typeof territories!=="undefined")Object.keys(territories[language]).forEach(function(c){if(c) countries[c]=territories[language][c];});
   var translated = (countryLabels[language] || "").split("|");
@@ -67,9 +67,10 @@ function changeLanguage() {
 function displayName(value) {
   return countries[value] || genreNames[genres.indexOf(value)] || value;
 }
+var unavailableLogo={};
 function artwork(s) {
   var id = logoMap[s[3]];
-  var remote=!id&&remoteLogos.charAt(s.number-1)==="1";
+  var remote=!id&&!unavailableLogo[s.number]&&remoteLogos.charAt(s.number-1)==="1";
   var src=id?"img/stations/"+id+".png":remote?"logo.php?id="+(s.number-1):"img/brand.png";
-  return '<img class="'+(id||remote?'station':'defaultMark')+'" src="'+src+'" onerror="this.onerror=null;this.className=\'defaultMark\';this.src=\'img/brand.png\'" alt="">';
+  return '<img class="'+(id||remote?'station':'defaultMark')+'" src="'+src+'" onerror="this.onerror=null;unavailableLogo['+s.number+']=true;this.className=\'defaultMark\';this.src=\'img/brand.png\'" alt="">';
 }

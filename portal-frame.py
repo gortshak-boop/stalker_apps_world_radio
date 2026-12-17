@@ -51,7 +51,7 @@ def run(mode):
         require(backup.exists() and current==patched, 'No matching patch')
         new = base
     else:
-        app = portal.parent / 'stalker_apps/world-radio/0.8.0'
+        app = portal.parent / 'stalker_apps/world-radio/0.9.0'
         for f in ['index.html','stations.js','radio.js','remote.js']+['img/%s/icons/2010.png'%h for h in (480,576,720,1080)]:
             require((app/f).is_file(), 'Missing '+f)
         if current==patched: print('Already applied'); return

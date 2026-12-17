@@ -13,20 +13,8 @@ var themes=[/morning|breakfast|acoustic/,/road trip|driving|classic rock/,/focus
 var moodOrder=[0,1,2,7,3,6,5,8,9,4,10,11];
 function moodMatch(s,i){i=moodOrder[i];return s[4].indexOf(ids[i])>=0 || themes[i].test(s[2]);}
 var countries = {},
-  genres = [
-    "pop",
-    "rock",
-    "jazz",
-    "dance",
-    "classical",
-    "electronic",
-    "news",
-    "chill",
-    "hits",
-    "house",
-    "oldies",
-    "metal",
-  ];
+  genres = genreList.map(function(g){return g[0];});
+var visiblePage="", menuState="";
 var names =
   "UA Україна|PL Польща|DE Німеччина|FR Франція|GB Велика Британія|US США|CA Канада|IT Італія|ES Іспанія|NL Нідерланди|AT Австрія|CZ Чехія|JP Японія|BR Бразилія|TR Туреччина|AU Австралія|SE Швеція|CH Швейцарія|RO Румунія|SK Словаччина|LT Литва|GR Греція|IN Індія|CL Чилі|CN Китай|MY Малайзія|BE Бельгія|FI Фінляндія|AE ОАЕ|DZ Алжир|IR Іран|ET Ефіопія|HU Угорщина".split(
     "|"
@@ -85,17 +73,20 @@ function render() {
   if(tab===0)rows=stations;
   else if(key===lastKey && tab!==5 && tab!==6)rows=cachedRows;
   else {
-  var needle=query.toLowerCase();
+  var needle=query.toLowerCase(), matches={};
+  if(tab===7 && needle)genreNames.forEach(function(label,i){
+    if(label.toLowerCase().indexOf(needle)>=0)genreIndex[genres[i]].forEach(function(id){matches[id]=true;});
+  });
   rows = groups
     ? [Object.keys(countries), genres, moods][tab - 2]
+    : tab===3 ? genreIndex[filter].map(function(id){return stations[id];})
     : stations.filter(function (s) {
         switch (tab) {
           case 1:
             return s[1] == "UA";
           case 2:
             return s[1] == filter;
-          case 3:
-            return s[2].toLowerCase().indexOf(filter) >= 0;
+
           case 4:
             return moodMatch(s,moods.indexOf(filter));
           case 5:
@@ -104,10 +95,7 @@ function render() {
             return recent.indexOf(s[3]) >= 0;
           case 7:
             if(!needle || (s[0]+" "+s[2]).toLowerCase().indexOf(needle)>=0)return true;
-            for(var j=0;j<genres.length;j++){
-              if(genreNames[j].toLowerCase().indexOf(needle)>=0 && s[2].toLowerCase().indexOf(genres[j])>=0)return true;
-            }
-            return false;
+            return !!matches[s.number-1];
         }
         return true;
       });
@@ -130,10 +118,20 @@ function render() {
       n +
       "</div>";
   });
-  el("menu").innerHTML = html;
+  if(menuState!==html){menuState=html;el("menu").innerHTML=html;}
   el("title").textContent =
     displayName(filter) || menus[tab] + (tab == 7 ? " · " + query : "");
   el("count").textContent = rows.length ? pos + 1 + " / " + rows.length : "";
+  var page=JSON.stringify([key,start,current&&current.number,tab===5||tab===6?rows.slice(start,start+pageSize).map(function(s){return s.number;}):null,fav]);
+  if(visiblePage===page){
+    var cards=el("grid").getElementsByTagName("article");
+    for(var c=0;c<cards.length;c++){
+      var css=(groups?"group ":"")+(!left && start+c===pos?"focus":"")+(!groups && rows[start+c]===current?" playing":"");
+      if(cards[c].className!==css)cards[c].className=css;
+    }
+    return;
+  }
+  visiblePage=page;
   html = "";
   for (var i = start; i < Math.min(rows.length, start + pageSize); i++) {
     var s = rows[i],
@@ -241,7 +239,10 @@ setInterval(tick, 1000);
 tick();
 function back() {
   if (!left) {
-    if (filter) filter = "";
+    if (filter) {
+      pos=Math.max(0,[Object.keys(countries),genres,moods][tab-2].indexOf(filter));
+      filter="";return;
+    }
     else left = true;
     pos = 0;
   } else {

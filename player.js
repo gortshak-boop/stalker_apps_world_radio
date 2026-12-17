@@ -42,15 +42,21 @@ function picture(){
   }
   return logo;
 }
+function setPicture(id,html){
+  var node=el(id);
+  if(node.radioPicture!==html || !node.getElementsByTagName("img").length){
+    node.radioPicture=html;node.innerHTML=html;
+  }
+}
 function paintPlayer(){
   if(!current)return;
   var s=current, w=playerWords[language], pic=picture(), line=track?track.artist+" — "+track.title:s[0];
-  el("cover").innerHTML=pic;
+  setPicture("cover",pic);
   el("song").textContent=line;
   el("detail").innerHTML=flag(s[1])+esc([track?s[0]:countries[s[1]],qualityText(),"№ "+(stations.indexOf(s)+1),"OK · "+w[5]].filter(Boolean).join(" · "));
   if(!full)return;
-  el("ambient").innerHTML=pic;
-  el("sleeve").innerHTML=pic;
+  setPicture("ambient",pic);
+  setPicture("sleeve",pic);
   el("source").innerHTML=flag(s[1])+esc(s[0])+"　·　"+esc(qualityText());
   el("health").textContent=streamWords[language][checked.charAt(streamIndex)==="1"?3:4];
   el("track").textContent=track?track.title:s[0];
