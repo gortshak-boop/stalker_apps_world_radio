@@ -1,4 +1,4 @@
-"""Read Nginx combined logs or temporarily omit the World Radio tile for one Stalker user."""
+"""Read Nginx combined logs or test tile omission or one-hour EPG for one Stalker user."""
 import argparse, hashlib, ipaddress, os, re, subprocess, tempfile, gzip
 from pathlib import Path
 from urllib.parse import parse_qs
@@ -24,7 +24,7 @@ def trace(ip, files):
                 def safe(key):
                     value = args.get(key,['-'])[0]
                     return value if re.fullmatch('[a-zA-Z0-9_.-]{1,48}',value) else '-'
-                print(fields[3].decode('ascii','ignore'),path.split('/')[-1] or 'portal',safe('type'),safe('action'),safe('name') if path.endswith('ext_module.php') else '-',fields[8].decode(),fields[9].decode())
+                print(fields[3].decode('ascii','ignore'),path.split('/')[-1] or 'portal',safe('type'),safe('action'),safe('period') if safe('period').isdigit() else '-',safe('name') if path.endswith('ext_module.php') else '-',fields[8].decode(),fields[9].decode())
 
 def change(mode,uid):
     if not 0 < uid < 2147483648 or target.is_symlink():
@@ -37,12 +37,16 @@ def change(mode,uid):
     if base.count(marker)!=1:
         raise SystemExit('Unexpected marker')
     test = base.replace(marker, ('if ($wrInstalled && (int) $this->id !== %d) {' % uid).encode())
-    if old not in (base,test):
+    epg_line = b"        $profile['epg_data_block_period_for_stb'] = Config::getSafe('epg_data_block_period_for_stb', 5);"
+    if base.count(epg_line)!=1:
+        raise SystemExit('Unexpected EPG setting')
+    short = base.replace(epg_line,epg_line + ("\n        if ((int) $this->id === %d) { $profile['epg_data_block_period_for_stb'] = 1; }" % uid).encode())
+    if old not in (base,test,short):
         raise SystemExit('File changed or other test ID. No changes.')
     if mode=='check':
-        print('Test active' if old==test else 'Ready')
+        print('Tile omitted' if old==test else 'EPG 1h' if old==short else 'Ready')
         return
-    desired = test if mode=='omit' else base
+    desired = test if mode=='omit' else short if mode=='epg1' else base
     if old==desired:
         print('Already in requested state')
         return
@@ -68,7 +72,7 @@ def change(mode,uid):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
-    p.add_argument('mode',choices=['trace','check','omit','restore'])
+    p.add_argument('mode',choices=['trace','check','omit','epg1','restore'])
     p.add_argument('ip_or_uid')
     p.add_argument('logs',nargs='*')
     a=p.parse_args()
